@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Helper function to validate required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    // Transacciones - Signed-in users can read and write
+    match /transacciones/{transaccionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['sucursalId', 'nombre', 'monto', 'metodoId', 'metodoNombre', 'estado', 'fecha']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Sucursales - Signed-in users can read and write
+    match /sucursales/{sucursalId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['nombre', 'monedaBase']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Mensajeros - Signed-in users can read and write
+    match /mensajeros/{mensajeroId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['nombre']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Entregas de mensajero - Signed-in users can read and write
+    match /entregas_mensajero/{entregaId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['mensajeroId', 'destino', 'tipo', 'monto', 'moneda', 'fecha']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Métodos de envío globales - Signed-in users can read and write
+    match /metodos_envio/{metodoId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['nombre']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Tasas por sucursal - Signed-in users can read and write
+    match /tasas_sucursal/{tasaId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['sucursalId', 'metodoId', 'tasa']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Historial de tasas - Signed-in users can read and write
+    match /historial_tasa/{historialId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['sucursalId', 'tasa', 'contadora']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Pagos a sucursales - Signed-in users can read and write
+    match /pagos_sucursal/{pagoId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['sucursalId', 'monto', 'moneda', 'origen', 'fecha']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Acumulados externos - Signed-in users can read and write
+    match /acumulados_externos/{acumuladoId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['nombre']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Movimientos de acumulados - Signed-in users can read and write
+    match /movimientos_acumulado/{movimientoId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['acumuladoId', 'fecha', 'descripcion', 'monto']);
+      allow update, delete: if isSignedIn();
+    }
+    
+    // Alertas - Signed-in users can read and write
+    match /alertas/{alertaId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() 
+        && hasRequiredFields(['tipo', 'titulo', 'descripcion', 'fecha']);
+      allow update, delete: if isSignedIn();
+    }
+  }
+}

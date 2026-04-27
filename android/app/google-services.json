@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "672890030807",
+    "project_id": "contabilidad-b3689",
+    "storage_bucket": "contabilidad-b3689.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:672890030807:android:7a00257f8e78888fffbe92",
+        "android_client_info": {
+          "package_name": "com.luismichel.contabilidad"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNWaWh5NQscJf95xOAtd2WL6cDIk9jWl8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
